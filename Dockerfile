@@ -1,7 +1,8 @@
 # ---- Build Stage ----
-FROM node:22-alpine AS build
+# Debian (glibc) like the project's own CI, so native packages such as sharp install from prebuilt binaries
+FROM node:22-bookworm-slim AS build
 # Without git installing the npm packages fails
-RUN apk add git
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . /app
 # install pnpm with corepack

@@ -32,6 +32,4 @@ fs.writeFileSync('./assets/release.json', JSON.stringify({
     repository
 }), 'utf8')
 
-const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf8'))
-delete packageJson.optionalDependencies
-fs.writeFileSync('./package.json', JSON.stringify(packageJson, null, 2), 'utf8')
+// optionalDependencies (sharp, systeminformation) are kept: rsbuild.config.ts imports sharp, so the build fails without it
