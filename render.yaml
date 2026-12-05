@@ -1,0 +1,15 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: crafthub
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm run prod-start
+    healthCheckPath: /config.json
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=4096
