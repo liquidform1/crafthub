@@ -1,15 +1,14 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
+# Builds with the Dockerfile in this folder. The server hosts the game and its own connection proxy.
 services:
   - type: web
     name: crafthub
-    runtime: node
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     plan: free
-    buildCommand: npm run render-build
-    startCommand: npm run prod-start
     healthCheckPath: /config.json
     autoDeploy: true
     envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NODE_OPTIONS
-        value: --max-old-space-size=4096
+      - key: PORT
+        value: "8080"
