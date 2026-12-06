@@ -1,0 +1,89 @@
+.app-status-title-context-info {
+  color: #808080;
+  font-size: 7px;
+}
+
+.description {
+  color: #808080;
+  word-break: break-all;
+  padding: 0 10px;
+  margin-top: 3px;
+}
+
+.last-status {
+  color: #808080;
+}
+
+.progress {
+  /* fixed width: the same on every stage (the longest label fits) */
+  width: 170px;
+  margin: 8px auto 0;
+  /* anchor for .progress-extra */
+  position: relative;
+}
+
+/* step line and stall notice: under the bar but out of the layout, so they don't move the centred content */
+.progress-extra {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(300px, 90vw);
+  text-align: center;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+/* flat bar: light outline, black frame, dark track, solid lime fill. Everything is drawn inside the element (border + padding),
+   an outside box-shadow gets clipped by the scrolling screen content */
+.bar {
+  box-sizing: border-box;
+  border: 1px solid #6b6b6b;
+  padding: 1px;
+  background: #000;
+}
+
+.track {
+  height: 5px;
+  background: #3a3a3a;
+}
+
+.fill {
+  height: 100%;
+  /* one flat colour, no bevel or gradient */
+  background: limegreen;
+  transition: width 0.3s linear;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  color: #aaa;
+  font-size: 7px;
+  text-shadow: 1px 1px #222;
+  min-height: 1.2em;
+}
+
+/* the sub-step under the bar: which file / module is loading now (wraps, the bar itself is narrow) */
+.progress-step {
+  color: #aaa;
+  font-size: 7px;
+  text-shadow: 1px 1px #222;
+  overflow-wrap: anywhere;
+}
+
+.progress-stall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #ffcf4d;
+  font-size: 8px;
+  text-shadow: 1px 1px #222;
+}
